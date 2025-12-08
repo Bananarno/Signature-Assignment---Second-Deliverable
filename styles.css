@@ -187,9 +187,9 @@ a:hover {
 }
 
 .contact-wrap {
-  display: grid;
-  grid-template-columns: 2fr 1fr;
-  gap: 24px;
+  display: flex;
+  justify-content: center;
+  padding: 20px 0;
   align-items: start;
   margin-top: 12px;
 }
@@ -258,4 +258,36 @@ a:hover {
   .services-grid {
     grid-template-columns: 1fr;
   }
+}
+
+/* Contact form select styling and checkbox alignment */
+.contact-form select {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font: inherit;
+}
+
+.checkbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 10px 0;
+}
+.checkbox input {
+  width: 18px;
+  height: 18px;
+}
+
+/* Image-styled nested lists for services page */
+.service-ol { counter-reset: item; }
+.service-ol > li { margin: 16px 0; }
+.service-ol > li > h3 { margin-bottom: 8px; }
+.img-list ul {
+  list-style-image: url('images/bullet.png');
+  padding-left: 24px;
+}
+.img-list ul li {
+  margin: 6px 0;
 }

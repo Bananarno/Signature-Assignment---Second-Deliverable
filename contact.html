@@ -22,29 +22,87 @@
 <main class="container">
   <h2 class="center">Contact Us</h2>
   <section class="contact-wrap">
-    <form class="contact-form" onsubmit="return false">
+    <form class="contact-form" action="#" method="post">
       <div class="row-2">
         <label>
           <span>First Name</span>
-          <input type="text" placeholder="First Name">
+          <input name="firstName" type="text" minlength="2" maxlength="40"
+                 pattern="[A-Za-z\-\s']{2,40}"
+                 title="Use letters, spaces, apostrophes, or hyphens"
+                 required>
         </label>
         <label>
           <span>Last Name</span>
-          <input type="text" placeholder="Last Name">
+          <input name="lastName" type="text" minlength="2" maxlength="40"
+                 pattern="[A-Za-z\-\s']{2,40}"
+                 title="Use letters, spaces, apostrophes, or hyphens"
+                 required>
         </label>
       </div>
+
       <label>
-        <span>Contact Information (Email / Phone number)</span>
-        <input type="text" placeholder="you@example.com / (123) 123-4567">
+        <span>Email</span>
+        <input name="email" type="email" placeholder="email@example.com" required>
       </label>
+
       <label>
-        <span>Description</span>
-        <textarea rows="6" placeholder="Tell us about your request"></textarea>
+        <span>Phone</span>
+        <input name="phone" type="tel" placeholder="(123) 123-4567"
+               pattern="\(?\d{3}\)?[\s-]?\d{3}[\s-]?\d{4}"
+               title="Format: 123-123-4567 or (123) 123-4567">
       </label>
+
+      <div class="row-2">
+        <label>
+          <span>Preferred Date</span>
+          <input name="date" type="date">
+        </label>
+        <label>
+          <span>Preferred Time</span>
+          <input name="time" type="time">
+        </label>
+      </div>
+
+      <div class="row-2">
+        <label>
+          <span>Party Size</span>
+          <input name="party" type="number" min="1" max="20" value="2" required>
+        </label>
+        <label>
+          <span>Contact Method</span>
+          <select name="contactMethod" required>
+            <option value="" disabled selected>Select one</option>
+            <option value="Email">Email</option>
+            <option value="Phone">Phone</option>
+          </select>
+        </label>
+      </div>
+
+      <label>
+        <span>Subject</span>
+        <select name="subject" required>
+          <option value="" disabled selected>Select a subject</option>
+          <option>General Inquiry</option>
+          <option>Reservation Request</option>
+          <option>Catering</option>
+          <option>Private Event</option>
+          <option>Feedback</option>
+        </select>
+      </label>
+
+      <label>
+        <span>Message</span>
+        <textarea name="message" rows="6" minlength="10" maxlength="1000"
+                  placeholder="Tell us about your request" required></textarea>
+      </label>
+
+      <label class="checkbox">
+        <input type="checkbox" name="consent" required>
+        <span>I confirm the information provided is accurate and I agree to be contacted.</span>
+      </label>
+
+      <button class="btn" type="submit">Submit</button>
     </form>
-    <div class="contact-submit">
-      <button class="btn" type="button">Submit</button>
-    </div>
   </section>
 </main>
 
