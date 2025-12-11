@@ -54,6 +54,24 @@
 
       <div class="row-2">
         <label>
+          <span>City</span>
+          <input name="city" type="text" minlength="2" maxlength="40"
+                 pattern="[A-Za-z\-\s']{2,40}"
+                 title="Use letters, spaces, apostrophes, or hyphens"
+                 required>
+        </label>
+
+        <label>
+          <span>ZIP Code</span>
+          <input name="zip" type="text"
+                 pattern="\d{5}(-\d{4})?"
+                 title="Enter 5 digits or 5+4 ZIP code"
+                 required>
+        </label>
+      </div>
+
+      <div class="row-2">
+        <label>
           <span>Preferred Date</span>
           <input name="date" type="date">
         </label>
@@ -120,5 +138,57 @@
     </p>
   </div>
 </footer>
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const form = document.querySelector('.contact-form');
+    if (!form) return;
+
+    const dateInput = form.elements['date'];
+    if (dateInput) {
+      const today = new Date().toISOString().split("T")[0];
+      dateInput.setAttribute("min", today);
+    }
+
+    form.addEventListener('submit', function (e) {
+      let valid = true;
+
+      const first = form.elements['firstName'];
+      const last = form.elements['lastName'];
+      const city = form.elements['city'];
+      const zip = form.elements['zip'];
+      const email = form.elements['email'];
+
+      function capitalizeFirstWord(input) {
+        if (!input || !input.value) return;
+        const trimmed = input.value.trim();
+        if (!trimmed) return;
+        const words = trimmed.split(/\\s+/).map(function (w) {
+          return w.charAt(0).toUpperCase() + w.slice(1).toLowerCase();
+        });
+        input.value = words.join(' ');
+      }
+
+      capitalizeFirstWord(first);
+      capitalizeFirstWord(last);
+      capitalizeFirstWord(city);
+
+      const zipPattern = /^\d{5}(-\d{4})?$/;
+      if (!zipPattern.test(zip.value.trim())) {
+        alert('Please enter a valid ZIP code (5 digits or 5+4).');
+        zip.focus();
+        valid = false;
+      }
+
+      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (valid && !emailPattern.test(email.value.trim())) {
+        alert('Please enter a valid email address.');
+        email.focus();
+        valid = false;
+      }
+
+      if (!valid) e.preventDefault();
+    });
+  });
+</script>
 </body>
 </html>
